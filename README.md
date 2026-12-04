@@ -19,8 +19,8 @@ Os documentos PDF referem-se à documentação das APIs REST de cadastro de alun
 
 ### 1. Pré-requisitos
 
-*   **Bash** (disponível por padrão no Linux/macOS; no Windows, recomenda-se o uso do Git Bash).
-*   Ferramenta **wget** para o download dos arquivos.
+*   **Bash** (no Windows 11, recomenda-se **WSL2** como Debian/Ubuntu; o `wget` do PowerShell é um alias para `Invoke-WebRequest`).
+*   Ferramenta **GNU wget** para o download dos arquivos (dentro do WSL/Linux).
 *   **Python 3.x** com as dependências instaladas (conforme o [requirements.txt](requirements.txt)):
     ```bash
     pip install -r requirements.txt
@@ -39,11 +39,14 @@ O script [baixar_sed_pdf_bash.sh](baixar_sed_pdf_bash.sh) utiliza o arquivo de t
    bash baixar_sed_pdf_bash.sh
    ```
 
-#### Opção B: Windows 11 / Git Bash (Lista Embutida)
+#### Opção B: Windows 11 / WSL2 (Lista Embutida)
 O script [baixar_sed_pdf_win11.sh](baixar_sed_pdf_win11.sh) possui os nomes dos arquivos declarados em um array interno e salva os downloads na subpasta `DOCMENTACAO_API_SED` no próprio diretório do script.
 
-1. Execute o script no terminal Bash:
+> **Nota:** Certifique-se de que o script esteja com finais de linha **LF** (em vez de CRLF) antes de executar no WSL.
+
+1. No PowerShell, acesse o WSL na pasta do projeto e execute o script:
    ```bash
+   wsl
    bash baixar_sed_pdf_win11.sh
    ```
 
